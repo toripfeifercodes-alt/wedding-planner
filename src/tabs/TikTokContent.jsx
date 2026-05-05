@@ -1,6 +1,6 @@
 import { useSection } from '../context/WeddingContext'
 import Field from '../components/Field'
-import InspoLinks from '../components/InspoLinks'
+import ImageUploader from '../components/ImageUploader'
 import KenteStrip from '../components/KenteStrip'
 
 const MOMENTS = [
@@ -40,10 +40,11 @@ export default function TikTokContent() {
       </div>
 
       <div className="card">
-        <InspoLinks
-          label="TikToks & Reels We Love"
-          links={s.loved_links || []}
-          onChange={v => set('loved_links', v)}
+        <ImageUploader
+          label="🎬 Screenshots & Inspo We Love"
+          images={s.loved_images || []}
+          onChange={v => set('loved_images', v)}
+          sectionKey="tiktok-inspo"
         />
       </div>
 

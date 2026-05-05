@@ -1,6 +1,6 @@
 import { useSection } from '../context/WeddingContext'
 import Field from '../components/Field'
-import InspoLinks from '../components/InspoLinks'
+import ImageUploader from '../components/ImageUploader'
 import KenteStrip from '../components/KenteStrip'
 
 export default function TraditionalWedding() {
@@ -98,7 +98,7 @@ export default function TraditionalWedding() {
       </div>
 
       <div className="card">
-        <InspoLinks label="Traditional Wedding Inspo" links={s.inspo_links || []} onChange={v => set('inspo_links', v)} />
+        <ImageUploader label="👑 Traditional Wedding Inspo" images={s.inspo_images || []} onChange={v => set('inspo_images', v)} sectionKey="traditional-inspo" />
         <Field label="Other Notes" type="textarea" value={s.notes} onChange={v => set('notes', v)} rows={3} />
       </div>
     </div>

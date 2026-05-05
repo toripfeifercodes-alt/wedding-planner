@@ -1,6 +1,6 @@
 import { useSection } from '../context/WeddingContext'
 import Field from '../components/Field'
-import InspoLinks from '../components/InspoLinks'
+import ImageUploader from '../components/ImageUploader'
 
 export default function WhiteWedding() {
   const [s, , set] = useSection('white')
@@ -111,7 +111,7 @@ export default function WhiteWedding() {
       </div>
 
       <div className="card">
-        <InspoLinks label="White Wedding Inspo" links={s.inspo_links || []} onChange={v => set('inspo_links', v)} />
+        <ImageUploader label="💒 White Wedding Inspo" images={s.inspo_images || []} onChange={v => set('inspo_images', v)} sectionKey="white-inspo" />
         <Field label="Other Notes" type="textarea" value={s.notes} onChange={v => set('notes', v)} rows={3} />
       </div>
     </div>

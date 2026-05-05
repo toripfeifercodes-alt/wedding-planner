@@ -1,6 +1,6 @@
 import { useSection } from '../context/WeddingContext'
 import Field from '../components/Field'
-import InspoLinks from '../components/InspoLinks'
+import ImageUploader from '../components/ImageUploader'
 import ShotList from '../components/ShotList'
 import KenteStrip from '../components/KenteStrip'
 
@@ -69,7 +69,12 @@ export default function PhotosVideo() {
       </div>
 
       <div className="card">
-        <InspoLinks label="Photo & Video Inspo Links" links={s.inspo_links || []} onChange={v => set('inspo_links', v)} />
+        <ImageUploader
+          label="📷 Photo & Video Inspo"
+          images={s.inspo_images || []}
+          onChange={v => set('inspo_images', v)}
+          sectionKey="photos-inspo"
+        />
       </div>
     </div>
   )

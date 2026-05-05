@@ -1,16 +1,16 @@
 import { useSection } from '../context/WeddingContext'
-import InspoLinks from '../components/InspoLinks'
+import ImageUploader from '../components/ImageUploader'
 import KenteStrip from '../components/KenteStrip'
 
 const SECTIONS = [
-  { key: 'white_vibes',      label: 'White Wedding Vibes',         emoji: '🤍', ghana: false },
-  { key: 'kente_inspo',      label: 'Traditional / Kente Inspo',   emoji: '🌍', ghana: true  },
-  { key: 'dress_inspo',      label: 'Dress & Outfit Ideas',        emoji: '👗', ghana: false },
-  { key: 'decor_inspo',      label: 'Decor & Flowers',             emoji: '🌸', ghana: false },
-  { key: 'announce_inspo',   label: 'Announcement Inspo',          emoji: '📣', ghana: false },
-  { key: 'food_inspo',       label: 'Food & Cake',                 emoji: '🍰', ghana: false },
-  { key: 'bouquet_inspo',    label: 'Bouquet & Bridesmaid Style',  emoji: '💐', ghana: false },
-  { key: 'music_inspo',      label: 'Music & Vibe References',     emoji: '🎵', ghana: false },
+  { key: 'white_vibes',    label: 'White Wedding Vibes',        emoji: '🤍', ghana: false },
+  { key: 'kente_inspo',   label: 'Traditional / Kente Inspo',  emoji: '🌍', ghana: true  },
+  { key: 'dress_inspo',   label: 'Dress & Outfit Ideas',       emoji: '👗', ghana: false },
+  { key: 'decor_inspo',   label: 'Decor & Flowers',            emoji: '🌸', ghana: false },
+  { key: 'announce_inspo',label: 'Announcement Inspo',         emoji: '📣', ghana: false },
+  { key: 'food_inspo',    label: 'Food & Cake',                emoji: '🍰', ghana: false },
+  { key: 'bouquet_inspo', label: 'Bouquet & Bridesmaid Style', emoji: '💐', ghana: false },
+  { key: 'music_inspo',   label: 'Music & Vibe References',    emoji: '🎵', ghana: false },
 ]
 
 function InspoSection({ sKey, label, emoji, ghana }) {
@@ -18,10 +18,11 @@ function InspoSection({ sKey, label, emoji, ghana }) {
   return (
     <div className={`card${ghana ? ' ghana' : ''}`}>
       {ghana && <><KenteStrip /><div style={{ height: 16 }} /></>}
-      <InspoLinks
+      <ImageUploader
         label={`${emoji} ${label}`}
-        links={s.links || []}
-        onChange={v => set('links', v)}
+        images={s.images || []}
+        onChange={v => set('images', v)}
+        sectionKey={`inspo-${sKey}`}
       />
     </div>
   )
@@ -35,7 +36,7 @@ export default function InspoBoard() {
           <span className="tab-emoji">✨</span>
           <div>
             <div className="tab-title">Inspo Board</div>
-            <div className="tab-desc">Save links to everything that inspires you</div>
+            <div className="tab-desc">Upload photos to build your mood board</div>
           </div>
         </div>
       </div>

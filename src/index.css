@@ -364,3 +364,83 @@ a { color: var(--rose); }
   .content { padding-left: 12px; padding-right: 12px; }
   .card { padding: 16px; border-radius: 11px; }
 }
+
+/* ── Image Uploader ── */
+.image-uploader { margin-bottom: 8px; }
+
+.iu-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.iu-dropzone {
+  border: 2px dashed var(--border-strong);
+  border-radius: 12px; padding: 36px 20px;
+  text-align: center; cursor: pointer;
+  transition: all 0.18s; background: var(--cream);
+}
+.iu-dropzone:hover { border-color: var(--rose); background: rgba(162,103,105,0.04); }
+.iu-drop-icon { font-size: 36px; margin-bottom: 8px; }
+.iu-drop-text { font-size: 15px; font-weight: 500; color: var(--brown); margin-bottom: 4px; }
+.iu-drop-sub { font-size: 12px; color: #bbb; }
+
+.iu-uploading {
+  display: flex; align-items: center; gap: 10px;
+  padding: 16px; color: #999; font-size: 14px;
+}
+
+.iu-error {
+  color: var(--kente-red); font-size: 13px;
+  padding: 8px 12px; background: rgba(181,40,28,0.06);
+  border-radius: 8px; margin-bottom: 10px;
+}
+
+.iu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+@media (max-width: 480px) {
+  .iu-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+}
+
+.iu-tile {
+  position: relative; border-radius: 10px; overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--cream);
+  display: flex; flex-direction: column;
+}
+.iu-img {
+  width: 100%; aspect-ratio: 1/1;
+  object-fit: cover; display: block;
+}
+.iu-tile-overlay {
+  position: absolute; top: 6px; right: 6px;
+}
+.iu-remove {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: rgba(0,0,0,0.55); color: white;
+  border: none; cursor: pointer; font-size: 11px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.18s;
+}
+.iu-remove:hover { background: var(--kente-red); }
+
+.iu-caption {
+  width: 100%; border: none; border-top: 1px solid var(--border);
+  background: var(--white); padding: 6px 8px;
+  font-family: 'DM Sans', sans-serif; font-size: 11px;
+  color: var(--brown); outline: none;
+}
+.iu-caption::placeholder { color: #ccc; }
+
+.iu-add-tile {
+  border: 2px dashed var(--border);
+  border-radius: 10px; aspect-ratio: 1/1;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  cursor: pointer; color: var(--rose-light);
+  font-size: 28px; gap: 4px;
+  transition: all 0.18s;
+}
+.iu-add-tile:hover { border-color: var(--rose); color: var(--rose); background: rgba(162,103,105,0.04); }

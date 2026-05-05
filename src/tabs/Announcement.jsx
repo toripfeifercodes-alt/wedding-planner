@@ -1,6 +1,6 @@
 import { useSection } from '../context/WeddingContext'
 import Field from '../components/Field'
-import InspoLinks from '../components/InspoLinks'
+import ImageUploader from '../components/ImageUploader'
 
 export default function Announcement() {
   const [s, , set] = useSection('announcement')
@@ -50,10 +50,11 @@ export default function Announcement() {
       </div>
 
       <div className="card">
-        <InspoLinks
-          label="Announcement Inspo Links"
-          links={s.inspo_links || []}
-          onChange={v => set('inspo_links', v)}
+        <ImageUploader
+          label="📸 Announcement Inspo Photos"
+          images={s.inspo_images || []}
+          onChange={v => set('inspo_images', v)}
+          sectionKey="announcement-inspo"
         />
       </div>
     </div>
