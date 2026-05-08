@@ -1,6 +1,7 @@
 import { useSection } from '../context/WeddingContext'
 import Field from '../components/Field'
 import ImageUploader from '../components/ImageUploader'
+import InspoLinks from '../components/InspoLinks'
 import KenteStrip from '../components/KenteStrip'
 
 const MOMENTS = [
